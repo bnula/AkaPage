@@ -1,0 +1,28 @@
+﻿@using MudBlazor
+<MudThemeProvider Theme="_theme" IsDarkMode="true" />
+<MudPopoverProvider />
+<MudDialogProvider />
+<MudSnackbarProvider />
+
+<Router AppAssembly="@typeof(Routes).Assembly">
+    <Found Context="routeData">
+        <RouteView
+            RouteData="@routeData"
+            DefaultLayout="@typeof(Layout.MainLayout)"
+        />
+        <FocusOnNavigate
+            RouteData="@routeData"
+            Selector="h1"
+        />
+    </Found>
+    <NotFound>
+        <PageTitle>Not found</PageTitle>
+        <LayoutView Layout="@typeof(Layout.MainLayout)">
+            <MudContainer MaxWidth="MaxWidth.Small" Class="mt-8">
+                <MudAlert Severity="Severity.Warning">
+                    Page not found.
+                </MudAlert>
+            </MudContainer>
+        </LayoutView>
+    </NotFound>
+</Router>
