@@ -1,0 +1,78 @@
+<MudDialog>
+    <TitleContent>
+        <MudText Typo="Typo.h6">
+            <MudIcon
+                Icon="@Icons.Material.Filled.Create"
+                Class="mr-2"
+            />
+            Create Article
+        </MudText>
+    </TitleContent>
+    <DialogContent>
+        <MudForm @ref="_form" @bind-IsValid="_isValid">
+            <MudTextField
+                @bind-Value="_model.Title"
+                Label="Title"
+                Required="true"
+                RequiredError="Title is required"
+                Variant="Variant.Outlined"
+                Class="mb-3"
+            />
+            <MudTextField
+                @bind-Value="_model.Author"
+                Label="Author"
+                Required="true"
+                RequiredError="Author is required"
+                Variant="Variant.Outlined"
+                Class="mb-3"
+            />
+            <MudSelect
+                @bind-Value="_model.Category"
+                Label="Category"
+                Variant="Variant.Outlined"
+                Class="mb-3"
+            >
+                <MudSelectItem Value="@("Technology")">
+                    Technology
+                </MudSelectItem>
+                <MudSelectItem Value="@("Open Source")">
+                    Open Source
+                </MudSelectItem>
+                <MudSelectItem Value="@("Programming")">
+                    Programming
+                </MudSelectItem>
+                <MudSelectItem Value="@("Industry")">
+                    Industry
+                </MudSelectItem>
+                <MudSelectItem Value="@("General")">
+                    General
+                </MudSelectItem>
+            </MudSelect>
+            <MudTextField
+                @bind-Value="_model.ImageUrl"
+                Label="Image URL (optional)"
+                Variant="Variant.Outlined"
+                Class="mb-3"
+            />
+            <MudTextField
+                @bind-Value="_model.Content"
+                Label="Content"
+                Required="true"
+                RequiredError="Content is required"
+                Variant="Variant.Outlined"
+                Lines="5"
+            />
+        </MudForm>
+    </DialogContent>
+    <DialogActions>
+        <MudButton OnClick="Cancel">Cancel</MudButton>
+        <MudButton
+            Color="Color.Primary"
+            Variant="Variant.Filled"
+            Disabled="@(!_isValid)"
+            OnClick="Submit"
+        >
+            Publish
+        </MudButton>
+    </DialogActions>
+</MudDialog>

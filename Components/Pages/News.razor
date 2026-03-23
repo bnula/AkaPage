@@ -1,0 +1,125 @@
+@page "/news"
+@inject NewsService NewsService
+@inject ISnackbar Snackbar
+@inject IDialogService DialogService
+
+<PageTitle>News Board</PageTitle>
+
+<MudText Typo="Typo.h4" GutterBottom="true">
+    <MudIcon
+        Icon="@Icons.Material.Filled.Newspaper"
+        Class="mr-2"
+    />
+    News Board
+</MudText>
+
+<MudToolBar Dense="true" Class="mb-4 rounded">
+    <MudChipSet
+        T="string"
+        SelectionMode="SelectionMode.SingleSelection"
+        SelectedValue="_selectedCategory"
+        SelectedValueChanged="OnCategoryChanged"
+    >
+        <MudChip Text="All" Value="@("All")"
+            Color="Color.Primary" Variant="Variant.Text">
+            All
+        </MudChip>
+        @foreach (var cat in _categories)
+        {
+            <MudChip Text="@cat" Value="@cat"
+                Color="Color.Primary" Variant="Variant.Text">
+                @cat
+            </MudChip>
+        }
+    </MudChipSet>
+    <MudSpacer />
+    <MudButton
+        Variant="Variant.Filled"
+        Color="Color.Primary"
+        StartIcon="@Icons.Material.Filled.Add"
+        OnClick="OpenCreateDialog"
+    >
+        New Article
+    </MudButton>
+</MudToolBar>
+
+@if (_articles is null)
+{
+    <MudProgressLinear Indeterminate="true" Color="Color.Primary" />
+}
+else if (!_articles.Any())
+{
+    <MudAlert Severity="Severity.Info" Class="mt-4">
+        No articles found. Be the first to post!
+    </MudAlert>
+}
+else
+{
+    <MudGrid>
+        @foreach (var article in _articles)
+        {
+            <MudItem xs="12" sm="6" lg="4">
+                <MudCard
+                    Elevation="3"
+                    Class="d-flex flex-column"
+                    Style="height: 100%;">
+                    @if (!string.IsNullOrEmpty(article.ImageUrl))
+                    {
+                        <MudCardMedia
+                            Image="@article.ImageUrl"
+                            Height="180"/>
+                    }
+                    <MudCardHeader>
+                        <CardHeaderContent>
+                            <MudText Typo="Typo.h6">
+                                @article.Title
+                            </MudText>
+                            @* <MudChip *@
+                            @*     Size="Size.Small" *@
+                            @*     Color="Color.Info" *@
+                            @*     Variant="Variant.Outlined"> *@
+                            @*     @article.Category *@
+                            @* </MudChip> *@
+                        </CardHeaderContent>
+                        <CardHeaderActions>
+                            <MudIconButton
+                                Icon="@Icons.Material.Filled.Delete"
+                                Color="Color.Error"
+                                Size="Size.Small"
+                                OnClick="@(
+                                         () => DeleteArticle(article.Id)
+                                         )"/>
+                        </CardHeaderActions>
+                    </MudCardHeader>
+                    <MudCardContent Class="flex-grow-1">
+                        <MudText Typo="Typo.body2">
+                            @(article.Content.Length > 150
+                                ? article.Content[..150] + "..."
+                                : article.Content)
+                        </MudText>
+                    </MudCardContent>
+                    <MudCardActions>
+                        <MudButton
+                            Variant="Variant.Text"
+                            Color="Color.Primary"
+                            StartIcon=
+                            "@Icons.Material.Filled.ThumbUp"
+                            OnClick="@(
+                                     () => LikeArticle(article.Id)
+                                     )">
+                            @article.Likes
+                        </MudButton>
+                        <MudSpacer/>
+                        <MudText
+                            Typo="Typo.caption"
+                            Color="Color.Secondary"
+                            Class="mr-2">
+                            @article.Author —
+                            @FormatTimeAgo(article.PublishedAt)
+                        </MudText>
+                    </MudCardActions>
+                </MudCard>
+            </MudItem>
+        }
+    </MudGrid>
+}
